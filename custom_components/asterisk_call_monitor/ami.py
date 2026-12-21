@@ -19,7 +19,7 @@ from typing import Any
 
 from asterisk.manager import Manager, ManagerAuthException, ManagerSocketException
 
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.event import async_call_later, async_track_time_interval
 
@@ -205,6 +205,15 @@ class AmiConnection:
 
     async def _async_notify(self, direction: str) -> None:
         async_dispatcher_send(self._hass, SIGNAL_CALL_UPDATED, direction)
+
+    @callback
+    def reset_calls(self) -> None:
+        """End every call that still shows as in progress and update the sensors."""
+        incoming_changed, outgoing_changed = self.tracker.end_active_calls()
+        if incoming_changed:
+            async_dispatcher_send(self._hass, SIGNAL_CALL_UPDATED, DIRECTION_INCOMING)
+        if outgoing_changed:
+            async_dispatcher_send(self._hass, SIGNAL_CALL_UPDATED, DIRECTION_OUTGOING)
 
     async def _async_watchdog(self, now: object) -> None:
         """Reconnect a dropped connection and drop stuck calls."""

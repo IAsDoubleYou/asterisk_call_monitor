@@ -354,6 +354,34 @@ class CallTracker:
 
         return incoming_changed, outgoing_changed
 
+    def end_active_calls(self) -> tuple[bool, bool]:
+        """End every call still ringing/dialing/answered, as if it had hung up.
+
+        The way out when a Hangup event was missed and a call shows as in
+        progress although it is long over. The call keeps its number and
+        becomes "ended", so it still shows as the last call; its channel is
+        forgotten, so a late event of the dead channel cannot touch the next
+        call.
+        """
+        now = self._now()
+        incoming_changed = False
+        outgoing_changed = False
+
+        if self.incoming.status in _IN_PROGRESS_STATUSES:
+            self.incoming = replace(
+                self.incoming, status=STATUS_ENDED, channel=None, updated_at=now
+            )
+            incoming_changed = True
+
+        if self.outgoing.status in _IN_PROGRESS_STATUSES:
+            self.outgoing = replace(
+                self.outgoing, status=STATUS_ENDED, channel=None, updated_at=now
+            )
+            outgoing_changed = True
+
+        self._pending_outgoing.clear()
+        return incoming_changed, outgoing_changed
+
     def restore(self, direction: str, call_state: CallState) -> None:
         """Restore a call slot from its state before a Home Assistant restart.
 

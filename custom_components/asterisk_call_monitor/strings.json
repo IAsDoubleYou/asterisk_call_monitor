@@ -90,5 +90,11 @@
         }
       }
     }
+  },
+  "services": {
+    "reset_calls": {
+      "name": "Reset calls",
+      "description": "Ends every call that still shows as ringing, dialing or answered. Use it when the end of a call was missed and a sensor stays stuck. The numbers stay available as the last call."
+    }
   }
 }

@@ -6,8 +6,10 @@ import logging
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
+from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.typing import ConfigType
 
 from .ami import AmiConnection, AsteriskAuthError, AsteriskConnectionError
 from .call_tracker import CallTracker
@@ -17,14 +19,29 @@ from .const import (
     CONF_MIN_EXTERNAL_DIGITS,
     DEFAULT_EXCLUDED_EXTENSIONS,
     DEFAULT_MIN_EXTERNAL_DIGITS,
+    DOMAIN,
+    SERVICE_RESET_CALLS,
 )
 from .phone import warm_up
 
 _LOGGER = logging.getLogger(__name__)
 
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+
 PLATFORMS: list[Platform] = [Platform.SENSOR]
 
 type AsteriskCallMonitorConfigEntry = ConfigEntry[AmiConnection]
+
+
+async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
+    """Register the services of the integration."""
+
+    async def _async_reset_calls(call: ServiceCall) -> None:
+        for entry in hass.config_entries.async_loaded_entries(DOMAIN):
+            entry.runtime_data.reset_calls()
+
+    hass.services.async_register(DOMAIN, SERVICE_RESET_CALLS, _async_reset_calls)
+    return True
 
 
 async def async_setup_entry(

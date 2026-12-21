@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **`asterisk_call_monitor.reset_calls` service**, to end a call that still shows as ringing, dialing or answered because its hangup was missed. The calls become `ended` and keep their numbers; calls that already finished are left alone. Without it, a stuck call clears itself after an hour.
+
 ## [0.6.0] - 2026-10-29
 
 ### Added

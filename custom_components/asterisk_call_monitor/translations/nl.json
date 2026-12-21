@@ -90,5 +90,11 @@
         }
       }
     }
+  },
+  "services": {
+    "reset_calls": {
+      "name": "Gesprekken resetten",
+      "description": "Beëindigt elk gesprek dat nog als bellen, kiezen of beantwoord wordt getoond. Gebruik dit als het einde van een gesprek is gemist en een sensor blijft hangen. De nummers blijven beschikbaar als laatste gesprek."
+    }
   }
 }

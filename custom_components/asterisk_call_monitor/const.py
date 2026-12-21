@@ -82,5 +82,8 @@ EVENT_DIAL_ANSWER: Final = "DialAnswer"
 # call direction ("incoming" or "outgoing") as its only argument.
 SIGNAL_CALL_UPDATED: Final = f"{DOMAIN}_call_updated"
 
+# Service that ends a call the tracker still shows as in progress.
+SERVICE_RESET_CALLS: Final = "reset_calls"
+
 DIRECTION_INCOMING: Final = "incoming"
 DIRECTION_OUTGOING: Final = "outgoing"

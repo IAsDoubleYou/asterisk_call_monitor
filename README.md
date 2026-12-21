@@ -99,6 +99,16 @@ Sensors are enum sensors: the state shown in the UI is translated into the front
 | `no_answer` | The call was not answered in time. |
 | `ended` | The call was answered and then hung up normally. |
 
+## Services
+
+### `asterisk_call_monitor.reset_calls`
+
+Ends every call that still shows as `ringing`, `dialing` or `answered`. Use it when Asterisk missed the end of a call and a sensor stays stuck on a call that is long over (without it a stuck call clears itself after an hour). The calls become `ended` and keep their numbers, so they still show as the last call. It takes no fields and works on all configured connections.
+
+```yaml
+action: asterisk_call_monitor.reset_calls
+```
+
 ## Phone number formats
 
 The `phonenumber` attribute holds the number exactly as Asterisk reports it, and that is not uniform. FreePBX hands over an incoming caller as it received it from the provider, usually in national notation (`0123456789`), but it returns the destination of an outgoing call as the dialplan sends it to the trunk, usually in international notation (`0031123456789`). That depends on the outbound routes of your dialplan and can differ per dialplan, so the integration cannot rely on either one. Looking a number up in a contact list or a database then only works for one of the two directions.
