@@ -1,4 +1,4 @@
-phonenumbers==9.0.42
+phonenumbers==9.0.45
 pyst2==0.5.1
 pytest-homeassistant
 # Home Assistant pins this in its package constraints, but pip does not apply
