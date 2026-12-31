@@ -5,6 +5,10 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    ignore:
+      # Pinned to the version Home Assistant itself uses; it follows the
+      # Home Assistant release, not the newest habluetooth.
+      - dependency-name: "habluetooth"
 
   - package-ecosystem: "github-actions"
     directory: "/"

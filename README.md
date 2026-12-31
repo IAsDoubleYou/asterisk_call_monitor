@@ -5,6 +5,7 @@
 [![GitHub Downloads (latest Release)][downloads_latest_shield]][latest_release]
 [![GitHub All Releases][downloads_total_shield]][releases]
 [![Tests][tests_shield]][tests]
+[![GitHub Stars](https://img.shields.io/github/stars/IAsDoubleYou/asterisk_call_monitor?style=social)](https://github.com/IAsDoubleYou/asterisk_call_monitor/stargazers)
 
 A Home Assistant custom integration that connects directly to an Asterisk PBX over the **Asterisk Manager Interface (AMI)** and tracks the current incoming and outgoing call, so automations can react to a ringing or dialing phone without a separate script or an MQTT hop in between.
 
